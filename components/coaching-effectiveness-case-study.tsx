@@ -21,7 +21,7 @@ function DecisionSurfaceVisual() {
       <div className="coaching-study__dashboard-filters">
         <span>Path · New managers</span>
         <span>KPI · Quality score</span>
-        <span>Past 3 days</span>
+        <span>12–15 Aug</span>
       </div>
       <div className="coaching-study__dashboard-metrics">
         <div><small>Previous KPI</small><strong>78.6</strong></div>
@@ -73,12 +73,12 @@ export function CoachingEffectivenessCaseStudy({
               <h1 id="coaching-title">{study.title}</h1>
               <p>{study.lead}</p>
             </div>
-            <div className="coaching-study__hero-visual" aria-hidden="true">
+            <div className="coaching-study__hero-visual">
               <span className="coaching-study__halo coaching-study__halo--one" />
               <span className="coaching-study__halo coaching-study__halo--two" />
               <ProjectVisual type={project.visual} />
               <small className="case-visual-note">
-                Reconstructed interface with illustrative data
+                Illustrative interface · sample data
               </small>
             </div>
           </div>
@@ -150,6 +150,7 @@ export function CoachingEffectivenessCaseStudy({
         </header>
 
         <DecisionSurfaceVisual />
+        <p className="case-example-caption">Illustrative dashboard with sample KPI values, not measured production results.</p>
 
         <ol className="coaching-study__filter-logic">
           {study.surface.filters.map((filter, index) => (

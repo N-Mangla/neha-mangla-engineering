@@ -25,8 +25,9 @@ export function CalendarCaseStudy({ project }: CalendarCaseStudyProps) {
               <p>{study.lead}</p>
             </div>
 
-            <div className="editorial-case__hero-visual" aria-hidden="true">
+            <div className="editorial-case__hero-visual">
               <ProjectVisual type={project.visual} />
+              <small className="case-visual-note">Illustrative interface · sample data</small>
             </div>
           </div>
 

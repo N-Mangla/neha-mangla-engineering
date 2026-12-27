@@ -42,8 +42,8 @@ export function HeroSystem() {
         <div className="mini-import__head">
           <span>CSV</span>
           <div>
-            <strong>2,480 rows</strong>
-            <small>Processing safely</small>
+            <strong>Sample CSV</strong>
+            <small>Processing</small>
           </div>
           <b>76%</b>
         </div>
@@ -60,8 +60,8 @@ export function HeroSystem() {
       </div>
 
       <div className="hero-panel hero-panel--metric">
-        <span>IMPROVEMENT</span>
-        <strong>+12.4%</strong>
+        <span>KPI COMPARISON</span>
+        <strong>Sample trend</strong>
         <div className="mini-chart">
           {[28, 42, 36, 58, 52, 75, 68].map((height, index) => (
             <i key={index} style={{ height: height + "%" }} />

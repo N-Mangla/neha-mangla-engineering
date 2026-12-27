@@ -8,7 +8,7 @@ const days = ["MON 12", "TUE 13", "WED 14", "THU 15", "FRI 16"];
 
 function CalendarVisual() {
   return (
-    <div className="product-window calendar-window">
+    <div className="product-window calendar-window" aria-hidden="true">
       <div className="product-window__bar">
         <span />
         <span />
@@ -57,7 +57,7 @@ function CalendarVisual() {
 
 function ImportVisual() {
   return (
-    <div className="product-window import-window">
+    <div className="product-window import-window" aria-hidden="true">
       <div className="product-window__bar">
         <span />
         <span />
@@ -98,7 +98,7 @@ function AnalyticsVisual() {
   const bars = [48, 66, 58, 78, 72, 88, 82];
 
   return (
-    <div className="product-window analytics-window">
+    <div className="product-window analytics-window" aria-hidden="true">
       <div className="product-window__bar">
         <span />
         <span />
@@ -106,7 +106,7 @@ function AnalyticsVisual() {
         <b>Coaching effectiveness</b>
       </div>
       <div className="analytics-filters">
-        <span>Past 3 days⌄</span>
+        <span>Past 4 weeks⌄</span>
         <span>Quality score⌄</span>
       </div>
       <div className="metric-row">
@@ -128,7 +128,7 @@ function AnalyticsVisual() {
         </div>
       </div>
       <div className="floating-chip floating-chip--analytics">
-        <span>↗</span> 8.6 pts after coaching
+        <span>↗</span> 5.6 points of change
       </div>
     </div>
   );

@@ -34,7 +34,7 @@ export function ProjectCard({
               <li key={tag}>{tag}</li>
             ))}
           </ul>
-          <p className="project-card__expectation">Architecture · Engineering decisions · Outcomes</p>
+          <p className="project-card__expectation">Illustrative interface · sample data</p>
           <InternalLink className="project-card__link" href={`/work/${project.slug}`}>
             Explore case study <span aria-hidden="true">↗</span>
           </InternalLink>

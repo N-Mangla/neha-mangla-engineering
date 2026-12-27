@@ -99,12 +99,12 @@ export function CustomMetricsCaseStudy({
               <p>{study.lead}</p>
             </div>
 
-            <div className="import-study__hero-visual" aria-hidden="true">
+            <div className="import-study__hero-visual">
               <span className="import-study__orbit import-study__orbit--one" />
               <span className="import-study__orbit import-study__orbit--two" />
               <ProjectVisual type={project.visual} />
               <small className="case-visual-note">
-                Reconstructed interface with illustrative data
+                Illustrative interface · sample data
               </small>
             </div>
           </div>
