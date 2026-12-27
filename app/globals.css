@@ -8143,6 +8143,12 @@ a {
   padding: 30px 34px;
 }
 
+.case-example-caption {
+  margin: .75rem 0 1.5rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
 .case-visual-note {
   position: absolute;
   z-index: 4;
@@ -8151,9 +8157,9 @@ a {
   padding: 7px 9px;
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 999px;
-  background: rgb(10 12 20 / 62%);
-  color: rgb(255 255 255 / 64%);
-  font-size: 0.56rem;
+  background: #141724;
+  color: #f5f7fb;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.03em;
 }
@@ -8409,7 +8415,6 @@ a {
   .case-visual-note {
     right: 10px;
     bottom: 10px;
-    font-size: 0.5rem;
   }
 
   .import-study__premise h2,
