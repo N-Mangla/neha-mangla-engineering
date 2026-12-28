@@ -21,7 +21,7 @@ export const articles: Article[] = [
     breadcrumb: "Asynchronous imports",
     description: "What changes when an import moves beyond the browser request: draft validation, server-owned status, polling, and partial failure recovery.",
     publishedAt: "2026-12-28T00:00:00+05:30",
-    readingMinutes: 4,
+    readingMinutes: 5,
     topics: ["React", "TypeScript", "Asynchronous workflows", "Frontend architecture"],
     socialPreview: {
       headline: "A CSV upload is not a successful import.",
