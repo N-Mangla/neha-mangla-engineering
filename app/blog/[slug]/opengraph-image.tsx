@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { getArticle } from "@/data/articles";
 
-export const alt = "A calendar can render perfectly and still show the wrong day — Engineering Notes";
+export const alt = "Engineering Notes — Neha Mangla";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,17 +34,17 @@ export default async function OpenGraphImage({
           fontFamily: "monospace",
         }}>
           <div style={{ display: "flex", fontSize: 23, color: "#dbe4f0" }}>
-            <span style={{ color: "#a7c4ed" }}>new Date</span><span>(</span><span style={{ color: "#d9c398" }}>&quot;2026-10-23&quot;</span><span>);</span>
+            {article.socialPreview.example}
           </div>
           <div style={{ display: "flex", fontSize: 21, color: "#9faec0" }}>
-            {"// Los Angeles →"} <span style={{ color: "#e7b1ac", marginLeft: 9 }}>October 22</span>
+            {article.socialPreview.result}
           </div>
         </div>
         <div style={{
           display: "flex", fontSize: 62, fontWeight: 700,
           letterSpacing: -2, lineHeight: 1.1, maxWidth: 1010,
         }}>
-          A calendar can render perfectly and still show the wrong day.
+          {article.socialPreview.headline}
         </div>
       </div>
       <div style={{
@@ -52,7 +52,7 @@ export default async function OpenGraphImage({
         paddingTop: 20, borderTop: "1px solid #ffffff23",
         fontSize: 20, color: "#aebaca",
       }}>
-        <span>Dates · Timezones · UI correctness</span>
+        <span>{article.socialPreview.topics}</span>
         <span>nehamangla.com</span>
       </div>
     </div>,

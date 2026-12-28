@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 
@@ -34,6 +35,7 @@ test("published portfolio routes render useful HTML", async () => {
     ["/work/coaching-effectiveness", "coaching"],
     ["/blog", "Engineering Notes"],
     ["/blog/reliable-scheduling-uis", "Why building a reliable calendar UI"],
+    ["/blog/async-csv-imports", "A CSV upload is not a successful import"],
   ];
 
   for (const [route, expected] of routes) {
@@ -68,4 +70,45 @@ test("illustrative product visuals are identified and KPI movement is consistent
   assert.match(coaching, /78\.6/);
   assert.match(coaching, /84\.2/);
   assert.match(coaching, /\+7\.1%/);
+});
+
+test("both engineering notes have distinct articles and social previews", async () => {
+  await ready();
+  const home = await (await fetch(base)).text();
+  assert.match(home, /href="\/blog\/async-csv-imports"/);
+
+  const index = await (await fetch(base + "/blog")).text();
+  const newer = index.indexOf('href="/blog/async-csv-imports"');
+  const older = index.indexOf('href="/blog/reliable-scheduling-uis"');
+  assert.ok(newer !== -1 && older > newer, "newest article should appear first");
+
+  const sitemap = await (await fetch(base + "/sitemap.xml")).text();
+  const articles = [
+    ["async-csv-imports", "A CSV upload is not a successful import", "28 December 2026"],
+    ["reliable-scheduling-uis", "Why building a reliable calendar UI is harder than it looks", "23 October 2026"],
+  ];
+
+  const previewHashes = new Set();
+  for (const [slug, title, date] of articles) {
+    const path = "/blog/" + slug;
+    const response = await fetch(base + path);
+    const html = await response.text();
+    assert.equal(response.status, 200);
+    assert.ok(html.includes(title));
+    assert.ok(html.includes(date));
+    assert.ok(html.includes('rel="canonical"'));
+    assert.ok(sitemap.includes(path));
+
+    const og = await fetch(base + path + "/opengraph-image");
+    assert.equal(og.status, 200, path + " social image");
+    assert.equal(og.headers.get("content-type"), "image/png");
+    const image = Buffer.from(await og.arrayBuffer());
+    assert.ok(image.byteLength > 1000);
+    previewHashes.add(createHash("sha256").update(image).digest("hex"));
+  }
+
+  assert.equal(previewHashes.size, articles.length, "each article needs a distinct social image");
+
+  const missing = await fetch(base + "/blog/not-an-article");
+  assert.equal(missing.status, 404);
 });
