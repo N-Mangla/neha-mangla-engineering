@@ -18,9 +18,8 @@ export function AboutIntro() {
               className="about-intro__image"
               height={460}
               priority
-              sizes="(max-width: 660px) 82vw, (max-width: 940px) 420px, 480px"
+              sizes="(max-width: 660px) min(86vw, 390px), (max-width: 940px) 390px, 480px"
               src="/neha-mangla.png"
-              unoptimized
               width={460}
             />
             <span className="about-intro__portrait-glow" aria-hidden="true" />
