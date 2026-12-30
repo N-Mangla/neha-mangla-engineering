@@ -46,6 +46,37 @@ test("published portfolio routes render useful HTML", async () => {
   }
 });
 
+test("the homepage portrait serves responsive optimized images", async () => {
+  await ready();
+  const home = await (await fetch(base)).text();
+  const portrait = home.match(/<img\b[^>]*class="about-intro__image"[^>]*>/)?.[0];
+  assert.ok(portrait, "portrait image should be present");
+  assert.match(portrait, /alt="Neha Mangla, Senior Full Stack Engineer"/);
+  assert.match(portrait, /width="460"/);
+  assert.match(portrait, /height="460"/);
+
+  const srcSet = portrait.match(/srcset="([^"]+)"/i)?.[1];
+  assert.ok(srcSet, "portrait should offer responsive image candidates");
+  const candidates = srcSet.split(", ").map((candidate) => {
+    const [url, width] = candidate.split(" ");
+    return { url: url.replaceAll("&amp;", "&"), width: Number.parseInt(width, 10) };
+  });
+  const original = await fetch(base + "/neha-mangla.png");
+  assert.equal(original.status, 200);
+  const originalBytes = (await original.arrayBuffer()).byteLength;
+
+  const small = candidates.find(({ width }) => width >= 320 && width < 460);
+  const full = candidates.find(({ width }) => width >= 460);
+  assert.ok(small && full, "portrait should offer small-screen and full-size candidates");
+
+  for (const candidate of [small, full]) {
+    const response = await fetch(base + candidate.url, { headers: { Accept: "image/webp" } });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "image/webp");
+    assert.ok((await response.arrayBuffer()).byteLength < originalBytes, "optimized portrait should be smaller than the original PNG");
+  }
+});
+
 test("unknown pages return HTTP 404", async () => {
   await ready();
   const response = await fetch(base + "/not-a-real-portfolio-page");
