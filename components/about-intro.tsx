@@ -18,7 +18,7 @@ export function AboutIntro() {
               className="about-intro__image"
               height={460}
               priority
-              sizes="(max-width: 660px) min(86vw, 390px), (max-width: 940px) 390px, 480px"
+              sizes="(max-width: 660px) min(78vw, 320px), (max-width: 940px) 340px, 390px"
               src="/neha-mangla.png"
               width={460}
             />

@@ -7,42 +7,45 @@ interface ProjectCardProps {
   readonly visualFirst?: boolean;
 }
 
-export function ProjectCard({
-  project,
-  visualFirst = false,
-}: ProjectCardProps) {
+export function ProjectCard({ project, visualFirst = false }: ProjectCardProps) {
+  const titleId = `project-${project.slug}-title`;
+  const summaryId = `project-${project.slug}-summary`;
+
   return (
-    <article
-      data-number={project.number}
-      className={`project-card project-card--${project.tone} ${
-        visualFirst ? "project-card--visual-first" : ""
-      }`}
-    >
-      <div className="project-card__copy">
-        <div>
-          <p className="project-card__meta">
-            <span>{project.number}</span>
-            {project.eyebrow}
-          </p>
-          <h3><InternalLink className="project-card__title-link" href={`/work/${project.slug}`}>{project.title}</InternalLink></h3>
-          <p className="project-card__summary">{project.summary}</p>
+    <article>
+      <InternalLink
+        className={`project-card project-card--${project.tone} ${
+          visualFirst ? "project-card--visual-first" : ""
+        }`}
+        href={`/work/${project.slug}`}
+        aria-labelledby={titleId}
+        aria-describedby={summaryId}
+        data-number={project.number}
+      >
+        <div className="project-card__copy">
+          <div>
+            <p className="project-card__meta">
+              <span aria-hidden="true">{project.number}</span>
+              {project.eyebrow}
+            </p>
+            <h3 id={titleId}>{project.title}</h3>
+            <p className="project-card__summary" id={summaryId}>{project.summary}</p>
+          </div>
+
+          <div>
+            <ul className="tag-list" aria-label="Project focus areas">
+              {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+            <p className="project-card__expectation">Illustrative interface · sample data</p>
+            <span className="project-card__link" aria-hidden="true">
+              Explore case study <span>↗</span>
+            </span>
+          </div>
         </div>
 
-        <div>
-          <ul className="tag-list" aria-label="Project focus areas">
-            {project.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-          <p className="project-card__expectation">Illustrative interface · sample data</p>
-          <InternalLink className="project-card__link" href={`/work/${project.slug}`}>
-            Explore case study <span aria-hidden="true">↗</span>
-          </InternalLink>
+        <div className="project-card__visual" aria-hidden="true">
+          <ProjectVisual type={project.visual} />
         </div>
-      </div>
-
-      <InternalLink className="project-card__visual project-card__visual-link" href={`/work/${project.slug}`} aria-label={`Explore ${project.title} case study`}>
-        <ProjectVisual type={project.visual} />
       </InternalLink>
     </article>
   );
