@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { chromium } from "playwright";
+const { chromium } = await import(process.env.PW_MODULE);
 import sharp from "sharp";
 import { randomBytes, createCipheriv, publicEncrypt, constants } from "node:crypto";
 
@@ -23,7 +23,7 @@ try {
     if (i === 99) throw new Error("server did not start");
     await new Promise(r => setTimeout(r, 250));
   }
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN || undefined });
   let issues = [];
   for (const [width,height] of [[1366,900],[1024,768],[768,900],[390,844],[320,800]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
