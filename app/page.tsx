@@ -1,130 +1,112 @@
-import { AboutIntro } from "@/components/about-intro";
-import { HeroSystem } from "@/components/hero-system";
+import Image from "next/image";
 import { InternalLink } from "@/components/internal-link";
-import { ProjectCard } from "@/components/project-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { earlierWork, featuredProjects } from "@/data/projects";
 import { getPublishedArticles } from "@/data/articles";
+import styles from "./home.module.css";
 
 export default function Home() {
-  const latestArticle = getPublishedArticles()[0];
+  const articles = getPublishedArticles();
+
   return (
-    <>
+    <div className={styles.home}>
       <SiteHeader />
-
-      <main>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__aurora" aria-hidden="true" />
-          <div className="hero__grid" aria-hidden="true" />
-
-          <div className="hero__inner shell">
-            <div className="hero__copy">
-              <p className="hero__status">
-                <span aria-hidden="true" /> Senior Full Stack Engineer
-              </p>
-              <h1 id="hero-title">
-                Complex systems.
-                <span>Clear experiences.</span>
-              </h1>
-              <p className="hero__lede">
-                Across 7+ years, I have led React, TypeScript, and full stack
-                delivery for enterprise SaaS, translating scheduling,
-                permissions, analytics, and asynchronous workflows into
-                production systems teams can operate and extend.
-              </p>
-              <div className="hero__actions">
-                <InternalLink className="hero__cta" href="/#work">
-                  Explore selected work <span aria-hidden="true">↓</span>
-                </InternalLink>
-                <p>React · TypeScript · Node.js · Python</p>
-              </div>
+      <main className={styles.content}>
+        <section className={styles.intro} aria-labelledby="hero-title">
+          <div>
+            <p className={styles.role}>Senior Full Stack Engineer</p>
+            <h1 id="hero-title">Hi, I’m Neha Mangla.</h1>
+            <p className={styles.lede}>
+              I build reliable software for complex business workflows.
+            </p>
+            <p className={styles.description}>
+              Over 7 years of experience building enterprise SaaS, from workforce
+              scheduling and analytics to data imports and role-based workflows.
+              I work across the UI, APIs, and the details that matter in production.
+            </p>
+            <p className={styles.stack}>React · TypeScript · Node.js · Python</p>
+            <div className={styles.actions}>
+              <InternalLink className={styles.primary} href="/#work">View my work <span aria-hidden="true">↓</span></InternalLink>
+              <a href="https://github.com/N-Mangla" rel="noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
             </div>
+          </div>
+          <figure className={styles.portrait}>
+            <Image
+              alt="Neha Mangla, Senior Full Stack Engineer"
+              height={460}
+              width={460}
+              priority
+              sizes="(max-width: 600px) 144px, (max-width: 800px) 180px, 236px"
+              src="/neha-mangla.png"
+            />
+            <figcaption>Currently at GlobalLogic</figcaption>
+          </figure>
+        </section>
 
-            <HeroSystem />
+        <section className={styles.section} id="work" aria-labelledby="work-title">
+          <div className={styles.sectionHeader}>
+            <h2 id="work-title">Selected work</h2>
+            <p>Three case studies from enterprise SaaS.</p>
+          </div>
+          <div className={styles.workList}>
+            {featuredProjects.map((project) => (
+              <article className={styles.workItem} key={project.slug}>
+                <div>
+                  <p className={styles.category}>{project.eyebrow}</p>
+                  <h3><InternalLink href={`/work/${project.slug}`}>{project.title} <span aria-hidden="true">↗</span></InternalLink></h3>
+                </div>
+                <div>
+                  <p className={styles.summary}>{project.summary}</p>
+                  <p className={styles.topics}>{project.tags.join(" · ")}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        <AboutIntro />
-
-        <section className="work" id="work" aria-labelledby="work-title">
-          <div className="work__inner shell">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">Selected systems · 01–03</p>
-                <span className="section-heading__line" aria-hidden="true" />
-              </div>
-              <h2 id="work-title">
-                Selected engineering <span>work.</span>
-              </h2>
-            </div>
-
-            <div className="project-list">
-              {featuredProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.slug}
-                  project={project}
-                  visualFirst={index % 2 === 1}
-                />
-              ))}
-            </div>
+        <section className={`${styles.section} ${styles.about}`} id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About me</h2>
+          <div>
+            <p>I enjoy working on the parts of software that aren’t obvious from a finished screen: date and time semantics, changing API contracts, long-running operations, and permissions.</p>
+            <p>My experience spans frontend and full stack delivery, technical planning, release, and production support. Alongside implementation, I review pull requests, mentor engineers, and contribute to candidate assessment.</p>
           </div>
         </section>
 
-        <section className="notes-preview shell" aria-labelledby="notes-title">
-          <p className="eyebrow">Engineering Notes</p>
-          <h2 id="notes-title">From the engineering notebook.</h2>
-          {latestArticle ? (
-            <div className="notes-preview__feature">
-              <div>
-                <p className="notes-preview__topic">{latestArticle.topics.slice(0, 2).join(" · ")} · {latestArticle.readingMinutes} min read</p>
-                <h3>{latestArticle.title}</h3>
-                <p>{latestArticle.description}</p>
-              </div>
-              <InternalLink href={`/blog/${latestArticle.slug}`}>Read article <span aria-hidden="true">↗</span></InternalLink>
+        {articles.length > 0 && (
+          <section className={styles.section} aria-labelledby="notes-title">
+            <div className={styles.sectionHeader}>
+              <h2 id="notes-title">Engineering notes</h2>
+              <InternalLink className={styles.textLink} href="/blog">All articles <span aria-hidden="true">↗</span></InternalLink>
             </div>
-          ) : (
-            <p>Writing about React, TypeScript, and the details behind complex product interfaces.</p>
-          )}
-          <InternalLink className="notes-preview__all" href="/blog">All engineering notes →</InternalLink>
-        </section>
-
-        <section className="earlier-work" aria-labelledby="earlier-work-title">
-          <div className="earlier-work__inner shell">
-            <div className="section-heading section-heading--compact">
-              <p className="eyebrow">Earlier product work</p>
-              <h2 id="earlier-work-title">
-                Earlier work across CRM, retention, and mortgage operations.
-              </h2>
-            </div>
-
-            <div className="earlier-work__grid">
-              {earlierWork.map((project, index) => (
-                <a
-                  className="earlier-card"
-                  href={project.url}
-                  key={project.name}
-                  rel="noreferrer"
-                  target="_blank"
-                  aria-label={`${project.name} product website (opens in a new tab)`}
-                >
-                  <div>
-                    <span className="earlier-card__index">0{index + 1}</span>
-                    <p className="earlier-card__domain">{project.domain}</p>
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-                  </div>
-                  <span className="earlier-card__link" aria-hidden="true">
-                    Company product ↗
-                  </span>
-                </a>
+            <div className={styles.notesList}>
+              {articles.slice(0, 2).map((article) => (
+                <article className={styles.note} key={article.slug}>
+                  <p className={styles.category}>{article.topics.slice(0, 2).join(" · ")} · {article.readingMinutes} min read</p>
+                  <h3><InternalLink href={`/blog/${article.slug}`}>{article.title} <span aria-hidden="true">↗</span></InternalLink></h3>
+                  <p className={styles.summary}>{article.description}</p>
+                </article>
               ))}
             </div>
+          </section>
+        )}
+
+        <section className={styles.section} aria-labelledby="earlier-work-title">
+          <div className={styles.sectionHeader}>
+            <h2 id="earlier-work-title">Earlier product work</h2>
+          </div>
+          <div className={styles.earlierGrid}>
+            {earlierWork.map((project) => (
+              <article key={project.name}>
+                <p className={styles.category}>{project.domain}</p>
+                <h3><a href={project.url} rel="noreferrer" target="_blank" aria-label={`${project.name} product website (opens in a new tab)`}>{project.name} <span aria-hidden="true">↗</span></a></h3>
+                <p className={styles.summary}>{project.description}</p>
+              </article>
+            ))}
           </div>
         </section>
       </main>
-
       <SiteFooter />
-    </>
+    </div>
   );
 }

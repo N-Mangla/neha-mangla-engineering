@@ -29,7 +29,7 @@ async function ready() {
 test("published portfolio routes render useful HTML", async () => {
   await ready();
   const routes = [
-    ["/", "Complex systems."],
+    ["/", "Hi, I’m Neha Mangla."],
     ["/work/workforce-calendar", "calendar"],
     ["/work/custom-metrics-import", "metrics"],
     ["/work/coaching-effectiveness", "coaching"],
@@ -46,10 +46,20 @@ test("published portfolio routes render useful HTML", async () => {
   }
 });
 
+test("the homepage presents all three case studies and the about section", async () => {
+  await ready();
+  const home = await (await fetch(base)).text();
+  for (const slug of ["workforce-calendar", "custom-metrics-import", "coaching-effectiveness"]) {
+    assert.ok(home.includes(`href="/work/${slug}"`));
+  }
+  assert.match(home, /id="work"/);
+  assert.match(home, /id="about"/);
+});
+
 test("the homepage portrait serves responsive optimized images", async () => {
   await ready();
   const home = await (await fetch(base)).text();
-  const portrait = home.match(/<img\b[^>]*class="about-intro__image"[^>]*>/)?.[0];
+  const portrait = home.match(/<img\b[^>]*alt="Neha Mangla, Senior Full Stack Engineer"[^>]*>/)?.[0];
   assert.ok(portrait, "portrait image should be present");
   assert.match(portrait, /alt="Neha Mangla, Senior Full Stack Engineer"/);
   assert.match(portrait, /width="460"/);
@@ -86,9 +96,7 @@ test("unknown pages return HTTP 404", async () => {
 test("illustrative product visuals are identified and KPI movement is consistent", async () => {
   await ready();
   const home = await (await fetch(base)).text();
-  assert.match(home, /Illustrative interface · sample data/);
-  assert.match(home, /Sample trend/);
-  assert.match(home, /5\.6 points of change/);
+  assert.doesNotMatch(home, /Sample trend|5\.6 points of change/);
   assert.doesNotMatch(home, /8\.6 pts after coaching|\+12\.4%/);
 
   for (const route of ["/work/workforce-calendar", "/work/custom-metrics-import", "/work/coaching-effectiveness"]) {
@@ -101,12 +109,14 @@ test("illustrative product visuals are identified and KPI movement is consistent
   assert.match(coaching, /78\.6/);
   assert.match(coaching, /84\.2/);
   assert.match(coaching, /\+7\.1%/);
+  assert.match(coaching, /5\.6/);
 });
 
 test("both engineering notes have distinct articles and social previews", async () => {
   await ready();
   const home = await (await fetch(base)).text();
   assert.match(home, /href="\/blog\/async-csv-imports"/);
+  assert.match(home, /href="\/blog\/reliable-scheduling-uis"/);
 
   const index = await (await fetch(base + "/blog")).text();
   const newer = index.indexOf('href="/blog/async-csv-imports"');
