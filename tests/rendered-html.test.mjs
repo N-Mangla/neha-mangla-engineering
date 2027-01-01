@@ -46,6 +46,19 @@ test("published portfolio routes render useful HTML", async () => {
   }
 });
 
+test("the homepage preserves the original artwork and exposes one link per case study", async () => {
+  await ready();
+  const home = await (await fetch(base)).text();
+  assert.match(home, /Complex systems\./);
+  assert.match(home, /Clear experiences\./);
+  assert.match(home, /hero-panel--calendar/);
+  for (const slug of ["workforce-calendar", "custom-metrics-import", "coaching-effectiveness"]) {
+    const link = `href="/work/${slug}"`;
+    assert.equal(home.split(link).length - 1, 1, `${slug} should have one card link`);
+    assert.match(home, new RegExp(`aria-labelledby="project-${slug}-title"`));
+  }
+});
+
 test("the homepage portrait serves responsive optimized images", async () => {
   await ready();
   const home = await (await fetch(base)).text();

@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { earlierWork, featuredProjects } from "@/data/projects";
 import { getPublishedArticles } from "@/data/articles";
+import styles from "./home.module.css";
 
 export default function Home() {
   const latestArticle = getPublishedArticles()[0];
@@ -13,7 +14,7 @@ export default function Home() {
     <>
       <SiteHeader />
 
-      <main>
+      <main className={styles.home}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero__aurora" aria-hidden="true" />
           <div className="hero__grid" aria-hidden="true" />
@@ -51,7 +52,7 @@ export default function Home() {
           <div className="work__inner shell">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">Selected systems · 01–03</p>
+                <p className="eyebrow">Selected systems</p>
                 <span className="section-heading__line" aria-hidden="true" />
               </div>
               <h2 id="work-title">
